@@ -36,9 +36,8 @@ impl Prng {
     }
 
     pub fn fill(&mut self, buf: &mut [u8]) {
-        for chunk in buf.chunks_exact_mut(4) {
-            let val = self.next();
-            chunk.copy_from_slice(&val.to_le_bytes());
+        for chunk in buf.as_chunks_mut::<4>().0 {
+            *chunk = self.next().to_le_bytes();
         }
         let remaining = buf.len() % 4;
         if remaining > 0 {
