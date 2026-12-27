@@ -35,7 +35,7 @@ Create a single Rust crate (`libcsp`) that:
    - Write generated header to `$OUT_DIR/include/csp/csp_autoconfig.h`.
 
 3. **`build.rs` — Compilation**
-   - `cc::Build` with flags: `-std=gnu99 -Os -Wall -Wextra -Wshadow -Wcast-align -Wwrite-strings -Wno-unused-parameter`.
+   - `cc::Build` with flags: `-std=gnu11 -Os -Wall -Wextra -Wshadow -Wcast-align -Wwrite-strings -Wno-unused-parameter`.
    - Explicit source file list (no glob) to avoid cache invalidation:
 
      **Core (always compiled):**

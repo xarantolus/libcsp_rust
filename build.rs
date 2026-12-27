@@ -308,7 +308,7 @@ fn compile_libcsp(
 
     // ── Compiler flags ─────────────────────────────────────────────────────
     build
-        .flag("-std=gnu99")
+        .flag("-std=gnu11")
         .flag("-Os")
         .flag("-Wall")
         .flag("-Wextra")
